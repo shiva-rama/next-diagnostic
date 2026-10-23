@@ -15,14 +15,27 @@ function rapportDossierPdf(): string
 	return __DIR__ . '/../storage/pdf';
 }
 
-function rapportCheminPdf(string $jeton): string
+/**
+ * Version du rapport : change dès que les contenus ou ce gabarit changent.
+ * Le cache <jeton>-<version>.pdf d'une ancienne version n'est alors plus servi (il est régénéré).
+ */
+function rapportVersion(): string
 {
-	return rapportDossierPdf() . '/' . $jeton . '.pdf';
+	static $v = null;
+	return $v ??= substr(md5(md5_file(__DIR__ . '/../data/contenu.json') . md5_file(__FILE__)), 0, 10);
 }
 
+function rapportCheminPdf(string $jeton): string
+{
+	return rapportDossierPdf() . '/' . $jeton . '-' . rapportVersion() . '.pdf';
+}
+
+/** Supprime toutes les versions en cache du rapport d'un client. */
 function rapportOublierPdf(string $jeton): void
 {
-	@unlink(rapportCheminPdf($jeton));
+	foreach (glob(rapportDossierPdf() . '/' . $jeton . '*.pdf') ?: [] as $fichier) {
+		@unlink($fichier);
+	}
 }
 
 /** Nom du fichier téléchargé : Diagnostic-NEXT-<école>-<date>.pdf */
@@ -45,6 +58,7 @@ function rapportPdf(array $ligne): string
 	if (!is_dir(rapportDossierPdf())) {
 		@mkdir(rapportDossierPdf(), 0755, true);
 	}
+	rapportOublierPdf($ligne['jeton']); // anciennes versions
 	@file_put_contents($chemin, $pdf, LOCK_EX); // cache facultatif : un échec d'écriture n'empêche pas le téléchargement
 	return $pdf;
 }
@@ -92,9 +106,6 @@ td { border: 1px solid #DCE5EF; padding: 6px 8px; vertical-align: top; }
 .phase ul { margin: 4px 0 2px 18px; }
 .phase li { margin: 3px 0; }
 .micro { font-size: 9pt; color: #5B6B7F; }
-.tarifs { display: flex; gap: 8px; margin: 8px 0; }
-.tarif { flex: 1; border: 1px solid #DCE5EF; border-radius: 8px; padding: 8px; text-align: center; font-size: 9.5pt; }
-.tarif b { display: block; color: #0F2B4C; font-size: 13pt; }
 .cta { background: #0F2B4C; color: #fff; border-radius: 10px; padding: 14px; text-align: center; margin-top: 14px; break-inside: avoid; }
 .cta b { color: #F2A007; }
 .cta a { color: #fff; }
@@ -142,15 +153,12 @@ td { border: 1px solid #DCE5EF; padding: 6px 8px; vertical-align: top; }
 		<?php $premiere = $r['phase1'] ? ['phase1', $r['phase1']] : ['phase2', $r['phase2']] ?>
 		<div class="phase"><b><?= h($c['plan'][$premiere[0]]) ?></b><ul><?php foreach ($premiere[1] as $i) echo $reco($i) ?></ul></div>
 	</div>
-	<?php if ($r['phase1'] && $r['phase2']): ?>
-		<div class="phase"><b><?= h($c['plan']['phase2']) ?></b><ul><?php foreach ($r['phase2'] as $i) echo $reco($i) ?></ul></div>
-	<?php endif ?>
-	<?php if ($r['phase2']): ?>
+	<?php if ($r['phase1'] && $r['phase2']): // phase 2 après la phase 1 (sinon déjà affichée ci-dessus) ?>
 		<div class="phase"><b><?= h($c['plan']['phase2']) ?></b><ul><?php foreach ($r['phase2'] as $i) echo $reco($i) ?></ul></div>
 	<?php endif ?>
 	<div class="phase"><?= $c['plan']['phase3'] ?></div>
 <?php endif ?>
-<div class="encadre"><b>Offre recommandée pour vous : <?= h($r['offre']) ?>.</b> Tarif définitif négocié sur place après la démonstration.</div>
+<div class="encadre"><b>Offre recommandée pour vous : <?= h($r['offre']) ?>.</b> <?= h($c['offre_note']) ?></div>
 
 <div class="bloc">
 <h2>Ce que vous nous avez dit</h2>
@@ -173,15 +181,6 @@ td { border: 1px solid #DCE5EF; padding: 6px 8px; vertical-align: top; }
 </table>
 </div>
 
-<div class="bloc">
-<h2>Nos formules (FCFA/mois)</h2>
-<div class="tarifs">
-	<?php foreach ($c['rapport']['formules'] as [$nom, $prix, $cible]): ?>
-		<div class="tarif"><?= h($nom) ?><b><?= h($prix) ?></b><?= h($cible) ?></div>
-	<?php endforeach ?>
-</div>
-<p class="micro" style="text-align:center"><?= h($c['rapport']['formules_note']) ?></p>
-</div>
 
 <div class="bloc">
 <h2>Comment on travaille ensemble</h2>

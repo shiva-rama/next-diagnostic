@@ -7,15 +7,17 @@
 <meta name="description" content="Répondez à 15 questions et découvrez en 3 minutes où votre école perd du temps et de l'argent : encaissements, bulletins, pilotage. Résultats immédiats, gratuit.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#0F2B4C;--navy2:#1E4068;--deep:#0B2138;--orange:#F2A007;--bg:#F5F8FC;--ink:#1F2937;--muted:#5B6B7F;--line:#DCE5EF;--green:#15803D;--red:#DC2626;--amber:#D97706}
+:root{--navy:#0F2B4C;--navy2:#1E4068;--deep:#0B2138;--orange:#F2A007;--brand:#d6455f;--brand-hover:#c23c55;--bg:#F5F8FC;--ink:#1F2937;--muted:#5B6B7F;--line:#DCE5EF;--green:#15803D;--red:#DC2626;--amber:#D97706}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 header.top{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0;z-index:50}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;text-decoration:none;min-width:0}
+.logo img{height:38px;width:auto;flex:none}
 .logo small{display:block;font-size:11px;font-weight:400;color:#B9C8DC}
-.topbadge{background:var(--orange);color:var(--navy);font-weight:800;font-size:13px;border-radius:20px;padding:4px 14px}
+.topbadge{background:var(--brand);color:#fff;font-weight:800;font-size:13px;font-family:inherit;border:none;cursor:pointer;border-radius:20px;padding:6px 14px;flex:none;transition:background .15s}
+.topbadge:hover{background:var(--brand-hover)}
 section.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 24px;margin:22px 0;box-shadow:0 8px 28px rgba(15,43,76,.08)}
 h1{font-size:30px;color:var(--navy);line-height:1.25;margin-bottom:12px}
 h2{font-size:22px;color:var(--navy);margin:20px 0 10px}
@@ -25,10 +27,14 @@ h2{font-size:22px;color:var(--navy);margin:20px 0 10px}
 .benef{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .benef b{color:var(--navy);display:block;font-size:17px}
 .benef span{font-size:14px;color:var(--muted)}
-.btn{display:inline-block;background:var(--orange);color:var(--navy);font-weight:800;text-decoration:none;border:none;cursor:pointer;border-radius:10px;padding:14px 28px;font-size:17px;text-align:center}
+.btn{display:inline-block;background:var(--brand);color:#fff;transition:background .15s;font-family:inherit;font-weight:800;text-decoration:none;border:none;cursor:pointer;border-radius:10px;padding:14px 28px;font-size:17px;text-align:center}
+.btn:hover{background:var(--brand-hover)}
 .btn.big{width:100%;font-size:19px;padding:16px}
 .btn.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.btn.ghost:hover{background:#EAF0F8}
 .btn.wa{background:#22C55E;color:#fff}
+.btn.wa:hover{background:#16A34A}
+.btn:disabled{opacity:.7;cursor:wait}
 .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .micro{font-size:13.5px;color:var(--muted)}
 .center{text-align:center}
@@ -64,20 +70,17 @@ footer{padding:26px 0 40px;text-align:center}
 .rpt-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
 .rpt-table th{background:var(--navy);color:#fff;padding:9px 10px;text-align:left}
 .rpt-table td{border:1px solid var(--line);padding:9px 10px}
-.rpt-tarifs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
-.rpt-tarif{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:13.5px}
-.rpt-tarif b{display:block;color:var(--navy);font-size:16px}
 .rpt-cta{background:var(--navy);color:#fff;border-radius:12px;padding:16px;text-align:center;margin-top:16px}
 .rpt-cta b{color:var(--orange);font-size:18px}
 @media print{header.top,footer,.noprint{display:none !important}body{background:#fff}section.card{box-shadow:none;border:1px solid #999;margin:0}}
-@media(max-width:520px){h1{font-size:25px}section.card{padding:22px 16px}}
+@media(max-width:520px){.logo>span{display:none}.logo img{height:32px}h1{font-size:25px}section.card{padding:22px 16px}}
 </style>
 </head>
 <body>
 <header class="top">
 <div class="wrap">
-<a class="logo" href="#">NEXT<small>Gérez votre école, même à distance</small></a>
-<span class="topbadge">Diagnostic gratuit · 3 min</span>
+<a class="logo" href="#" onclick="go('s-landing');return false"><img src="images/logo-next.png" alt="" width="96" height="38"><span>NEXT<small>Gérez votre école, même à distance</small></span></a>
+<button type="button" class="topbadge" onclick="go('s-capture')">Diagnostic gratuit · 3 min</button>
 </div>
 </header>
 <main class="wrap">
@@ -171,9 +174,6 @@ footer{padding:26px 0 40px;text-align:center}
 <div class="recap" id="rpt-recap"></div>
 <h2>Comment NEXT répond point par point</h2>
 <table class="rpt-table" id="rpt-reponses"></table>
-<h2>Nos formules (FCFA/mois)</h2>
-<div class="rpt-tarifs" id="rpt-formules"></div>
-<p class="micro center" id="rpt-formules-note"></p>
 <h2>Comment on travaille ensemble</h2>
 <table class="rpt-table" id="rpt-etapes"></table>
 <div class="rpt-cta" id="rpt-cta"></div>
@@ -321,7 +321,7 @@ function finishQuiz() {
     ph += '<div class="phase">' + DATA.plan.phase3 + '</div>';
   }
   var off = DATA.offres[ANSWERS[13]] || DATA.offre_defaut;
-  ph += '<div class="recap"><b>Offre recommandée pour vous : ' + esc(off) + '.</b> Tarif définitif négocié sur place après la démonstration.</div>';
+  ph += '<div class="recap"><b>Offre recommandée pour vous : ' + esc(off) + '.</b> ' + esc(DATA.offre_note) + '</div>';
   LASTAH = ah; LASTPH = ph;
   document.getElementById("r-audit").innerHTML = '<h2 style="font-size:19px">Audit par domaine</h2>' + ah + '<h2 style="font-size:19px">Votre plan d’action d’expert</h2>' + ph;
 
@@ -359,8 +359,6 @@ function showReport() {
   function lignes(entete, rows, gras) { return "<tr><th>" + entete[0] + "</th><th>" + entete[1] + "</th></tr>" + rows.map(function (x) { return "<tr><td>" + (gras ? "<b>" + esc(x[0]) + "</b>" : esc(x[0])) + "</td><td>" + esc(x[1]) + "</td></tr>" }).join("") }
   document.getElementById("rpt-promesse").innerHTML = R.promesse;
   document.getElementById("rpt-reponses").innerHTML = lignes(["Votre problème", "La réponse NEXT"], R.reponses_next, false);
-  document.getElementById("rpt-formules").innerHTML = R.formules.map(function (f) { return '<div class="rpt-tarif">' + esc(f[0]) + "<b>" + esc(f[1]) + "</b>" + esc(f[2]) + "</div>" }).join("");
-  document.getElementById("rpt-formules-note").textContent = R.formules_note;
   document.getElementById("rpt-etapes").innerHTML = lignes(["Étape", "Ce qu'on fait avec vous"], R.etapes, true);
   document.getElementById("rpt-cta").innerHTML = R.cta;
   go("s-report");

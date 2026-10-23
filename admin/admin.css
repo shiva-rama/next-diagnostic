@@ -22,9 +22,12 @@ h2 { font-size: 17px; color: var(--navy); margin-bottom: 10px; }
 .vide { text-align: center; color: var(--muted); padding: 40px 20px; }
 .nowrap { white-space: nowrap; }
 
-.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 18px; border-radius: 9px; border: 0; background: var(--orange); color: var(--navy); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.bouton.secondaire { background: #fff; border: 2px solid var(--navy); }
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 18px; border-radius: 9px; border: 0; background: #d6455f; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .15s; }
+.bouton:hover { background: #c23c55; }
+.bouton.secondaire { background: #fff; border: 2px solid var(--navy); color: var(--navy); }
+.bouton.secondaire:hover { background: #EAF0F8; }
 .bouton.whatsapp { background: #22C55E; color: #fff; }
+.bouton.whatsapp:hover { background: #16A34A; }
 .lien { background: none; border: 0; font: inherit; color: var(--navy); text-decoration: underline; cursor: pointer; }
 .lien.danger { color: var(--red); }
 

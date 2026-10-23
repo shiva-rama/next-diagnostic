@@ -106,12 +106,13 @@
   },
 
   "offres": {
-    "Un outil simple et pas cher pour commencer": "Essentiel — 12 000 FCFA/mois",
-    "Une solution complète avec formation de mon équipe": "Établissement — 15 000 FCFA/mois",
-    "Un système pour plusieurs écoles, avec pilotage à distance": "Premium — 49 500 FCFA/mois",
+    "Un outil simple et pas cher pour commencer": "Formule Essentiel, pour bien démarrer",
+    "Une solution complète avec formation de mon équipe": "Formule Établissement, avec formation de votre équipe",
+    "Un système pour plusieurs écoles, avec pilotage à distance": "Formule Premium, multi-sites et pilotage à distance",
     "Je veux d'abord une démonstration pour décider": "Démonstration gratuite d’abord, offre ensuite"
   },
   "offre_defaut": "Démonstration gratuite d’abord, offre ensuite",
+  "offre_note": "La formule et ses conditions sont définies avec vous après la démonstration.",
 
   "rapport": {
     "promesse": "<b>Notre promesse de partenaire :</b> NEXT ne vend pas un logiciel. Nous accompagnons les écoles qui veulent durer : encaisser tout ce qu'on leur doit, payer leur équipe à temps, publier des résultats justes — et grandir sur des bases solides. Le logiciel est notre outil. Votre développement est notre métier.",
@@ -120,8 +121,6 @@
       ["Bulletins en retard, erreurs de calcul", "Notes saisies une fois, bulletins générés en masse en quelques heures"],
       ["École illisible à distance", "Caisses, résultat du mois et comparatif des classes sur votre téléphone"]
     ],
-    "formules": [["Essentiel", "12 000", "Petites écoles"], ["Établissement", "15 000", "Écoles établies"], ["Premium", "49 500", "Groupes & multi-sites"]],
-    "formules_note": "Trimestriel et annuel (−20 %) disponibles. Tarif définitif négocié sur place après la démonstration.",
     "etapes": [
       ["1. Diagnostic (fait ✓)", "Vous savez où votre école perd du temps et de l'argent."],
       ["2. Démonstration (30 min)", "On vous montre VOTRE école dans NEXT, pas une démo générique."],
