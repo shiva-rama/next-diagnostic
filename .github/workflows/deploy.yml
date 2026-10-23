@@ -1,0 +1,61 @@
+# Tests, génération de config.php depuis les secrets, puis envoi FTP sur Hostinger à chaque push sur main.
+# Secrets requis : voir « Mise en ligne » dans le README.
+name: Déploiement Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Même version minimale que la cible (Hostinger : PHP ≥ 8.0)
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: mbstring, curl, pdo_mysql
+
+      - name: Vérification de la syntaxe PHP
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Tests du calcul du diagnostic
+        run: php tests/diagnostic-test.php
+
+      - name: Création de config.php
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          ADMIN_USER: ${{ secrets.ADMIN_USER }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          GOTENBERG_URL: ${{ secrets.GOTENBERG_URL }}
+        run: php deploy/ecrire-config.php > config.php
+
+      - name: Envoi FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          # Les PDF générés sur le serveur (storage/pdf) ne sont jamais supprimés : l'action ne touche
+          # qu'aux fichiers qu'elle a elle-même envoyés.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            deploy/**
+            docs/**
+            tests/**
+            README.md
+            config.example.php

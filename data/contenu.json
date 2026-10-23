@@ -1,0 +1,134 @@
+{
+  "_info": "Source unique des contenus du diagnostic : lue par index.html (écran) et par lib/diagnostic.php + lib/rapport.php (PDF). Les textes peuvent contenir du HTML simple (<b>, <i>). {score} est remplacé par le score.",
+
+  "pratiques": [
+    "Savez-vous, en moins de 5 minutes, exactement qui a payé et qui doit encore payer ?",
+    "Chaque paiement donne-t-il un reçu numéroté remis au parent ?",
+    "Vos bulletins sont-ils publiés moins d'une semaine après les dernières notes ?",
+    "Les moyennes sont-elles calculées automatiquement, sans calculatrice ?",
+    "Retrouvez-vous la liste des élèves de l'an dernier en moins de 2 minutes ?",
+    "Savez-vous chaque mois combien l'école a gagné ou perdu ?",
+    "Les heures de vos enseignants vacataires sont-elles comptées automatiquement ?",
+    "Pouvez-vous suivre votre école à distance, depuis votre téléphone ?",
+    "Chaque membre de l'équipe a-t-il son propre accès (pas le même cahier, pas le même mot de passe) ?",
+    "Vos informations (élèves, notes, paiements) sont-elles au même endroit, sans ressaisie ?"
+  ],
+  "options_pratiques": [["Oui, toujours", 2], ["Parfois", 1], ["Non, rarement", 0]],
+
+  "q11": {
+    "titre": "Question 11/15 — votre situation",
+    "question": "Quelle phrase décrit le mieux votre école aujourd'hui ?",
+    "options": ["On gère avec des cahiers et des carnets papier", "On gère avec Excel et des fichiers", "On a plusieurs outils qui ne communiquent pas", "On a déjà un logiciel unique"]
+  },
+  "q12": {
+    "titre": "Question 12/15 — votre priorité",
+    "question": "Si vous ne pouviez résoudre QU'UN problème en premier, ce serait…",
+    "options": ["Encaisser sans disputes ni reçus perdus", "Publier les bulletins en quelques heures, sans erreurs", "Savoir où va l'argent, même à distance", "Tout avoir au même endroit, sans ressaisie"]
+  },
+  "q13": {
+    "titre": "Question 13/15 — déjà essayé (plusieurs réponses possibles)",
+    "question": "Qu'avez-vous déjà essayé, sans succès ? (cochez tout ce qui s'applique)",
+    "options": ["Mieux tenir nos cahiers et classeurs", "Créer des fichiers Excel plus sérieux", "Tester un logiciel (abandonné ensuite)", "Faire appel à un informaticien", "Rien pour l'instant"]
+  },
+  "q14": {
+    "titre": "Question 14/15 — votre solution idéale",
+    "question": "Quelle solution vous conviendrait le mieux ?",
+    "options": ["Un outil simple et pas cher pour commencer", "Une solution complète avec formation de mon équipe", "Un système pour plusieurs écoles, avec pilotage à distance", "Je veux d'abord une démonstration pour décider"]
+  },
+  "q15": {
+    "titre": "Question 15/15 — dernière question (optionnel)",
+    "question": "Y a-t-il autre chose que vous voulez nous dire ?"
+  },
+
+  "profils": [
+    {
+      "cle": "rouge", "max": 7, "label": "Zone rouge", "couleur": "red",
+      "titre": "Votre gestion vous fait perdre de l'argent sans que vous le voyiez.",
+      "sous_titre": "Avec un score de {score}/20, chaque semaine qui passe coûte à votre école : impayés flous, bulletins en retard, décisions à l'aveugle.",
+      "priorites": [
+        "<b>Priorité 1 — les preuves :</b> numérotez chaque paiement avec un reçu imprimé. Fini les « j'avais payé ! » sans réponse.",
+        "<b>Priorité 2 — les résultats :</b> saisissez les notes une seule fois et laissez le système calculer : bulletins en quelques heures, zéro erreur.",
+        "<b>Priorité 3 — le pilotage :</b> regroupez élèves, notes et paiements au même endroit pour savoir où va l'argent, même à distance."
+      ]
+    },
+    {
+      "cle": "fragile", "max": 13, "label": "Fragile", "couleur": "amber",
+      "titre": "Ça tient grâce à vos efforts — mais ça vous coûte cher.",
+      "sous_titre": "Avec un score de {score}/20, votre école fonctionne parce que VOUS compensez : soirs et week-ends à vérifier, recalculer, redemander.",
+      "priorites": [
+        "<b>Priorité 1 — arrêtez de compenser :</b> chaque heure passée à vérifier un carnet est une heure perdue pour diriger.",
+        "<b>Priorité 2 — sécurisez les résultats :</b> moyennes automatiques = bulletins en quelques heures, sans contestation des parents.",
+        "<b>Priorité 3 — préparez la distance :</b> le jour où vous devez vous absenter, votre école doit rester lisible depuis votre téléphone."
+      ]
+    },
+    {
+      "cle": "bonne", "max": 20, "label": "Bonne base", "couleur": "green",
+      "titre": "Bonne base — il vous reste le pilotage.",
+      "sous_titre": "Avec un score de {score}/20, votre école est déjà organisée. La prochaine étape : tout centraliser et piloter à distance.",
+      "priorites": [
+        "<b>Priorité 1 — centralisez :</b> un seul endroit pour élèves, notes, paiements et comptabilité, sans ressaisie.",
+        "<b>Priorité 2 — pilotez :</b> résultat du mois, impayés, comparatif des classes — visibles depuis votre téléphone."
+      ]
+    }
+  ],
+
+  "domaines": [
+    ["Encaissements & preuves", [0, 1]],
+    ["Résultats & bulletins", [2, 3]],
+    ["Données & organisation", [4, 9]],
+    ["Finances & pilotage", [5, 7]],
+    ["Équipe & paie", [6, 8]]
+  ],
+  "niveaux_domaine": [
+    { "max": 1, "label": "Critique", "couleur": "red" },
+    { "max": 3, "label": "Fragile", "couleur": "amber" },
+    { "max": 4, "label": "Maîtrisé", "couleur": "green" }
+  ],
+
+  "recommandations": [
+    ["Mettez en place le suivi des impayés par élève", "Saisissez chaque versement dans NEXT : la liste de qui-doit-quoi se fait toute seule.", "Relances ciblées, recouvrement amélioré."],
+    ["Systématisez le reçu à numéro unique", "Un reçu imprimé à chaque paiement + historique consultable.", "Zéro litige sans preuve."],
+    ["Publiez les résultats en quelques jours", "Notes saisies par les enseignants, bulletins générés en masse.", "Bulletins en quelques heures."],
+    ["Calculez les moyennes automatiquement", "Le système calcule, vous vérifiez.", "Zéro erreur de calcul."],
+    ["Sécurisez vos archives élèves", "Dossiers numériques : chaque élève retrouvable avec son histoire.", "Retrouvé en 2 minutes."],
+    ["Pilotez avec un résultat mensuel fiable", "Recettes et charges remontent seules : résultat connu dès le 2.", "Décisions sur chiffres sûrs."],
+    ["Automatisez les heures des vacataires", "Heures totalisées, paie juste, bulletins édités.", "Fin des réclamations."],
+    ["Rendez l’école lisible à distance", "Caisses, impayés, résultat du mois sur votre téléphone.", "Pilotage même absent."],
+    ["Donnez un accès à chacun", "Comptes et rôles : chacun voit son périmètre.", "Responsabilités claires."],
+    ["Centralisez, zéro ressaisie", "1 saisie vers notes, bulletins, paiements, comptabilité.", "Fin de la double saisie."]
+  ],
+
+  "plan": {
+    "phase1": "Phase 1 — Stopper les fuites (semaines 1-2)",
+    "phase2": "Phase 2 — Consolider (mois 1-2)",
+    "phase3": "<b>Phase 3 — Piloter (trimestre)</b> Comparatifs de classes, rapports mensuels automatiques, préparation multi-sites. Chaque étape finance la suivante.",
+    "sans_faiblesse": "<b>Consolider et piloter :</b> centralisez le reste, automatisez les rapports mensuels, pilotez à distance — et parrainez une école en zone rouge."
+  },
+
+  "offres": {
+    "Un outil simple et pas cher pour commencer": "Essentiel — 12 000 FCFA/mois",
+    "Une solution complète avec formation de mon équipe": "Établissement — 15 000 FCFA/mois",
+    "Un système pour plusieurs écoles, avec pilotage à distance": "Premium — 49 500 FCFA/mois",
+    "Je veux d'abord une démonstration pour décider": "Démonstration gratuite d’abord, offre ensuite"
+  },
+  "offre_defaut": "Démonstration gratuite d’abord, offre ensuite",
+
+  "rapport": {
+    "promesse": "<b>Notre promesse de partenaire :</b> NEXT ne vend pas un logiciel. Nous accompagnons les écoles qui veulent durer : encaisser tout ce qu'on leur doit, payer leur équipe à temps, publier des résultats justes — et grandir sur des bases solides. Le logiciel est notre outil. Votre développement est notre métier.",
+    "reponses_next": [
+      ["Qui a payé ? Reçus perdus, disputes", "Reçu à numéro unique à chaque paiement, impayés par élève"],
+      ["Bulletins en retard, erreurs de calcul", "Notes saisies une fois, bulletins générés en masse en quelques heures"],
+      ["École illisible à distance", "Caisses, résultat du mois et comparatif des classes sur votre téléphone"]
+    ],
+    "formules": [["Essentiel", "12 000", "Petites écoles"], ["Établissement", "15 000", "Écoles établies"], ["Premium", "49 500", "Groupes & multi-sites"]],
+    "formules_note": "Trimestriel et annuel (−20 %) disponibles. Tarif définitif négocié sur place après la démonstration.",
+    "etapes": [
+      ["1. Diagnostic (fait ✓)", "Vous savez où votre école perd du temps et de l'argent."],
+      ["2. Démonstration (30 min)", "On vous montre VOTRE école dans NEXT, pas une démo générique."],
+      ["3. Installation", "Classes, frais, utilisateurs : on configure tout ensemble."],
+      ["4. Formation", "Chacun apprend son périmètre, en français simple."],
+      ["5. Suivi", "On reste à Brazzaville, à côté de vous. Un problème ? On vient."]
+    ],
+    "cta": "<b>Et maintenant ?</b><br>Voyez votre école dans NEXT pendant une démonstration gratuite de 30 minutes.<br><b>Le logiciel est notre outil. Votre développement est notre métier.</b><br><span style=\"font-size:14px\">Sans engagement · En ligne ou à Brazzaville</span>"
+  }
+}

@@ -1,0 +1,13 @@
+# Diagnostic NEXT — Apache / LiteSpeed (Hostinger)
+Options -Indexes
+DirectoryIndex index.html index.php
+
+# Réglages et fichiers du dépôt : jamais servis
+<FilesMatch "^(config(\.example)?\.php|\.gitignore|.*\.(md|sql|log))$">
+	Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
