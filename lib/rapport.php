@@ -63,6 +63,12 @@ function rapportPdf(array $ligne): string
 	return $pdf;
 }
 
+/** Logo intégré au document (data URI) : le service PDF ne peut pas aller chercher les images du site. */
+function rapportLogo(): string
+{
+	return 'data:image/png;base64,' . base64_encode(file_get_contents(__DIR__ . '/../images/logo-next-clair.png'));
+}
+
 function pastille(string $couleur, string $label): string
 {
 	return '<span class="pastille ' . h($couleur) . '"></span>' . h($label);
@@ -88,9 +94,10 @@ function rapportHtml(array $ligne): string
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif; color: #1F2937; font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 h2 { font-size: 13.5pt; color: #0F2B4C; margin: 16px 0 6px; break-after: avoid; }
-.tete { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0F2B4C; padding-bottom: 10px; margin-bottom: 14px; }
-.logo { font-weight: 800; font-size: 18pt; color: #0F2B4C; }
-.logo small { display: block; font-size: 8pt; font-weight: 400; color: #5B6B7F; }
+.tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 3px solid #0F2B4C; padding-bottom: 10px; margin-bottom: 14px; }
+.logo img { display: block; height: 40px; width: auto; }
+.contact { margin-top: 5px; font-size: 8.5pt; line-height: 1.45; color: #5B6B7F; }
+.contact a { color: #5B6B7F; text-decoration: none; }
 .meta { text-align: right; font-size: 9pt; color: #5B6B7F; }
 .meta b { color: #0F2B4C; }
 .score { display: flex; gap: 16px; align-items: center; background: #F5F8FC; border: 1px solid #DCE5EF; border-radius: 10px; padding: 12px 14px; }
@@ -117,7 +124,10 @@ td { border: 1px solid #DCE5EF; padding: 6px 8px; vertical-align: top; }
 <body>
 
 <div class="tete">
-	<div class="logo">NEXT<small>Gérez votre école, même à distance</small></div>
+	<div class="logo">
+		<img src="<?= rapportLogo() ?>" alt="NEXT">
+		<div class="contact"><a href="https://wa.me/<?= h($c['contact']['whatsapp']) ?>"><?= h($c['contact']['telephone']) ?></a><br><a href="mailto:<?= h($c['contact']['email']) ?>"><?= h($c['contact']['email']) ?></a><br><?= h($c['contact']['ville']) ?></div>
+	</div>
 	<div class="meta"><b>Rapport de diagnostic</b><br><?= h(($ligne['ecole'] ?: 'Votre école') . ' — ' . $ligne['nom']) ?><br><?= h($date) ?><br><i>Document confidentiel</i></div>
 </div>
 

@@ -59,10 +59,26 @@ textarea{min-height:90px;resize:vertical}
 .profil{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:4px}
 .insight{background:var(--bg);border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:12px 14px;margin:10px 0;font-size:15px}
 .atable{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.atable th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-size:13px}.atable td{border:1px solid var(--line);padding:8px 10px}.phase{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}.phase b{color:var(--navy)}.phase ul{margin:6px 0 6px 18px}.recap{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.5px}
-footer{padding:26px 0 40px;text-align:center}
-.rpt-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--navy);padding-bottom:12px;margin-bottom:16px}
-.rpt-logo{font-weight:800;font-size:22px;color:var(--navy)}
-.rpt-logo small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.pied{margin-top:34px;border-top:1px solid var(--line);background:#fff;padding:48px 0 28px;font-size:15px}
+.pied-wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.pied-haut{display:flex;flex-direction:column;gap:36px}
+.pied-marque{display:flex;flex-direction:column;gap:14px}
+.pied-marque img{height:52px;width:auto;align-self:flex-start}
+.pied-marque p{color:var(--muted)}
+.pied-colonnes{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pied-colonnes nav,.pied-contact{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pied-contact{grid-column:span 2;overflow-wrap:anywhere}
+.pied-titre{font-size:13px;font-weight:700;color:var(--navy)}
+.pied a,.pied-contact span:not(.pied-titre){color:var(--muted);text-decoration:none}
+.pied a:hover{color:var(--navy)}
+.pied-contact a{display:inline-flex;align-items:center;gap:8px}
+.pied-bas{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+@media(min-width:640px){.pied-colonnes{grid-template-columns:repeat(3,auto);gap:64px}.pied-contact{grid-column:auto}.pied-bas{flex-direction:row;justify-content:space-between}}
+@media(min-width:860px){.pied-haut{flex-direction:row;justify-content:space-between;align-items:flex-start}}
+.rpt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:3px solid var(--navy);padding-bottom:12px;margin-bottom:16px}
+.rpt-logo img{display:block;height:52px;width:auto}
+.rpt-contact{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.rpt-contact a{color:var(--muted);text-decoration:none}
 .rpt-meta{text-align:right;font-size:13px;color:var(--muted)}
 .rpt-score{display:flex;gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
 .rpt-score .n{font-size:40px;font-weight:800;color:var(--navy)}
@@ -71,7 +87,7 @@ footer{padding:26px 0 40px;text-align:center}
 .rpt-table td{border:1px solid var(--line);padding:9px 10px}
 .rpt-cta{background:var(--navy);color:#fff;border-radius:12px;padding:16px;text-align:center;margin-top:16px}
 .rpt-cta b{color:var(--orange);font-size:18px}
-@media print{header.top,footer,.noprint{display:none !important}body{background:#fff}section.card{box-shadow:none;border:1px solid #999;margin:0}}
+@media print{header.top,footer,.pied,.noprint{display:none !important}body{background:#fff}section.card{box-shadow:none;border:1px solid #999;margin:0}}
 @media(max-width:520px){.logo img{height:32px}h1{font-size:25px}section.card{padding:22px 16px}}
 </style>
 </head>
@@ -89,7 +105,7 @@ footer{padding:26px 0 40px;text-align:center}
 <span class="kicker">◈ Diagnostic gratuit pour directeurs &amp; promoteurs</span>
 <h1>Votre école est-elle prête à encaisser sans disputes, publier ses bulletins en quelques heures et se piloter à distance ?</h1>
 <p class="sub">Vous passez vos soirées à chercher qui a payé, à refaire des calculs et à régler des disputes sur les reçus ? <strong>Répondez à 15 questions pour découvrir où votre école perd du temps et de l'argent.</strong></p>
-<div class="center" style="margin-top:16px"><button class="btn big" onclick="go('s-capture')">Commencer le diagnostic</button>
+<div class="center" style="margin-top:16px"><button class="btn big" onclick="go('s-capture')">Auditer mon école</button>
 <p class="micro">15 questions · moins de 3 minutes · résultats immédiats · gratuit</p></div>
 <h2>Ce diagnostic va mesurer et améliorer 3 choses</h2>
 <div class="benef3">
@@ -157,7 +173,7 @@ footer{padding:26px 0 40px;text-align:center}
 <!-- ================= ÉCRAN 4 : RAPPORT ================= -->
 <section class="card" id="s-report" hidden>
 <div class="rpt-head">
-<div class="rpt-logo">NEXT<small>Gérez votre école, même à distance</small></div>
+<div class="rpt-logo"><img src="images/logo-next-clair.png" alt="NEXT — Votre école, maîtrisée en un clic" width="131" height="52"><div class="rpt-contact" id="rpt-contact"></div></div>
 <div class="rpt-meta"><b>Rapport de diagnostic</b><br><span id="rpt-ecole">—</span><br><span id="rpt-date">—</span><br><i>Document confidentiel</i></div>
 </div>
 <div class="rpt-score"><div class="n" id="rpt-score">0/20</div><div><b id="rpt-prof" style="font-size:18px;color:var(--navy)">—</b><br><span id="rpt-title" style="font-size:14px">—</span></div></div>
@@ -180,9 +196,38 @@ footer{padding:26px 0 40px;text-align:center}
 </section>
 
 </main>
-<footer>
-<div class="wrap">
-<p class="micro">© NEXT — Gérez votre école, même à distance · Brazzaville, Congo</p>
+<!-- Pied de page repris de next-landing (src/partials/footer.html), liens vers la landing -->
+<footer class="pied">
+<div class="pied-wrap">
+<div class="pied-haut">
+<div class="pied-marque">
+<img src="images/logo-next-clair.png" alt="NEXT — Votre école, maîtrisée en un clic" width="131" height="52" loading="lazy">
+<p>Logiciel de gestion et de pilotage scolaire.</p>
+</div>
+<div class="pied-colonnes">
+<nav aria-label="Produit">
+<span class="pied-titre">Produit</span>
+<a href="https://landing.next-edu.io/#fonctionnalites">Fonctionnalités</a>
+<a href="https://landing.next-edu.io/#pilotage">Pilotage</a>
+<a href="https://landing.next-edu.io/#tarifs">Tarifs</a>
+</nav>
+<div class="pied-contact">
+<span class="pied-titre">Contact</span>
+<a href="https://wa.me/242065599691" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#128C4A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg> +242 06 559 96 91</a>
+<a href="mailto:contact@next-edu.io">contact@next-edu.io</a>
+<span>Perspectives d'avenir</span>
+</div>
+<nav aria-label="Légal">
+<span class="pied-titre">Légal</span>
+<a href="#">Mentions légales</a>
+<a href="#">Confidentialité</a>
+</nav>
+</div>
+</div>
+<div class="pied-bas">
+<span>© <span id="annee">2026</span> NEXT</span>
+<span>Votre école, maîtrisée en un clic</span>
+</div>
 </div>
 </footer>
 <script>
@@ -215,6 +260,7 @@ function apiSend(action, data) {
   return FILE;
 }
 
+document.getElementById("annee").textContent = new Date().getFullYear();
 function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) }
 function go(id) { ["s-landing", "s-capture", "s-quiz", "s-results", "s-report"].forEach(function (s) { document.getElementById(s).hidden = (s !== id) }); window.scrollTo(0, 0) }
 
@@ -354,6 +400,8 @@ function showReport() {
   document.getElementById("rpt-audit").innerHTML = LASTAH;
   document.getElementById("rpt-plan").innerHTML = LASTPH;
   // Sections fixes, mêmes données que le PDF (lib/rapport.php)
+  var K = DATA.contact;
+  document.getElementById("rpt-contact").innerHTML = '<a href="https://wa.me/' + K.whatsapp + '">' + esc(K.telephone) + '</a><br><a href="mailto:' + K.email + '">' + esc(K.email) + '</a><br>' + esc(K.ville);
   var R = DATA.rapport;
   function lignes(entete, rows, gras) { return "<tr><th>" + entete[0] + "</th><th>" + entete[1] + "</th></tr>" + rows.map(function (x) { return "<tr><td>" + (gras ? "<b>" + esc(x[0]) + "</b>" : esc(x[0])) + "</td><td>" + esc(x[1]) + "</td></tr>" }).join("") }
   document.getElementById("rpt-promesse").innerHTML = R.promesse;

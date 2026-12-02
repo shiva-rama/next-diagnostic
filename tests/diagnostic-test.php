@@ -44,7 +44,8 @@ verifier($res['plus_faible'] === 'Données & organisation', 'domaine le plus fai
 verifier($res['phase1'] === [1, 4, 7] && $res['phase2'] === [2, 5, 9], 'plan : 3 premiers « Non » en phase 1, « Parfois » en phase 2');
 verifier($res['offre'] === $c['offres']['Un système pour plusieurs écoles, avec pilotage à distance'], 'offre recommandée selon la question 14');
 // Aucun prix dans les contenus (ni à l'écran, ni dans le PDF)
-verifier(!preg_match('/FCFA|\d{2} ?\d{3}\b/u', json_encode($c, JSON_UNESCAPED_UNICODE)), 'aucun prix dans data/contenu.json');
+// (coordonnées exclues : le numéro de téléphone ressemble à un montant)
+verifier(!preg_match('/FCFA|\d{2} ?\d{3}\b/u', json_encode(array_diff_key($c, ['contact' => 1]), JSON_UNESCAPED_UNICODE)), 'aucun prix dans data/contenu.json');
 verifier(diagnosticResultat([])['offre'] === $c['offre_defaut'], 'offre par défaut sans réponse 14');
 verifier(diagnosticResultat([])['titre'] === $c['profils'][0]['titre'], 'sans nom : titre sans prénom');
 

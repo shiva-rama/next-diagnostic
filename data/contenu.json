@@ -114,6 +114,8 @@
   "offre_defaut": "Démonstration gratuite d’abord, offre ensuite",
   "offre_note": "La formule et ses conditions sont définies avec vous après la démonstration.",
 
+  "contact": { "telephone": "+242 06 559 96 91", "whatsapp": "242065599691", "email": "contact@next-edu.io", "ville": "Brazzaville" },
+
   "rapport": {
     "promesse": "<b>Notre promesse de partenaire :</b> NEXT ne vend pas un logiciel. Nous accompagnons les écoles qui veulent durer : encaisser tout ce qu'on leur doit, payer leur équipe à temps, publier des résultats justes — et grandir sur des bases solides. Le logiciel est notre outil. Votre développement est notre métier.",
     "reponses_next": [
